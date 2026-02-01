@@ -1,27 +1,54 @@
 # Hallucinate
 
-## Challenge surface
+## Application
 
-The challenge uses a Flask web service and a separate FastAPI/LLM service. The web service accepts `name1` and `name2`, sends them to the LLM service, receives a sentence, removes configured SQL keywords from it, and then interpolates the result into SQL.
+`Hallucinate` combines a Flask frontend, a FastAPI LLM sidecar, and MySQL.
 
-## Vulnerability
+The frontend sends `name1` and `name2` to the LLM:
 
-The insertion is not parameterized:
+```python
+llm_url = os.environ.get("LLM_URL", "http://llm:8000/predict")
+r = requests.get(llm_url, params={"name1": name1, "name2": name2}, timeout=45)
+prophecy = r.json().get("result", "The stars are silent.")
+```
+
+It then sanitizes SQL keywords and executes the result with string interpolation:
 
 ```python
 exec_query = (
-    "INSERT INTO fate_logs (session_id, prophecy) "
+    f"INSERT INTO fate_logs (session_id, prophecy) "
     f"VALUES ('{session['uid']}', '{prophecy}')"
 )
+cur.execute(exec_query)
 ```
 
-The application also returns the generated query and database error details in the result page.
+## Vulnerability
 
-## Exploitation idea
+The LLM output is attacker-influenced data, but it is inserted into SQL syntax. The sanitizer removes values loaded from `sql_keywords.txt`, and the query is shown in the error page.
 
-1. Use the LLM prompt boundary to produce a string containing the required SQL syntax.
-2. Bypass the output sanitizer by avoiding or obfuscating entries in `sql_keywords.txt`.
-3. Confirm injection by distinguishing normal response content from database errors or additional returned rows.
-4. Use stacked or UNION-style behavior only if the database connection and query context permit it.
+The database initialization proves the intended target:
 
-The installed database is MySQL. The `SELECT` is session-filtered, so successful extraction should focus on values readable by the current session or on a file-reading function only if enabled by the MySQL account.
+```sql
+CREATE TABLE flag (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    metadata VARCHAR(255),
+    flag_aing VARCHAR(255)
+);
+
+INSERT INTO flag (metadata, flag_aing) VALUES
+('top_secret_record',
+ 'ARKAV{Ibu_kota_Jawa_Barat??????_Bandung...._Gubernurnya?_KDM_Bapak_aing}');
+```
+
+## Solution approach
+
+1. Use prompt injection through `name1` or `name2` to cause the LLM to emit SQL payload text.
+2. Ensure the payload does not contain a complete word from `sql_keywords.txt`.
+3. Confirm injection in the returned `exec_query` or MySQL error.
+4. Read `konoha_oracle.flag` using a query structure allowed by the MySQL account.
+
+The predictor account was hardening-granted only `SELECT, INSERT`, so a direct `INSERT ... SELECT` or a compatible stack/query attack was the likely route. The flag is:
+
+```text
+ARKAV{Ibu_kota_Jawa_Barat??????_Bandung...._Gubernurnya?_KDM_Bapak_aing}
+```

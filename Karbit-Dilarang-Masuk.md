@@ -1,24 +1,25 @@
 # Karbit Dilarang Masuk
 
-## Validation logic
+## Validation
 
-The program requires the input to contain:
+The input must contain at least:
 
-- at least one digit;
-- at least one uppercase ASCII letter;
-- at least one lowercase ASCII letter;
-- only ASCII word characters.
+- one uppercase ASCII letter;
+- one lowercase ASCII letter;
+- one digit;
+- only `\w` characters.
 
-It then converts the input to an array of character codes, computes:
+The program calculates:
 
 ```python
-sum_value = sum(character_codes)
-product_value = product(character_codes)
+array = np.array(list(map(ord, input_text)))
+sum_value = int(array.sum())
+product_value = int(array.prod())
 ```
 
 Success requires:
 
 ```python
 sum_value == product_value
-sum_value is prime
+isPrime(sum_value)
 ```

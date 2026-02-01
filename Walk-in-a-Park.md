@@ -1,15 +1,24 @@
 # Walk in a Park
 
-## Challenge behavior
+## Server behavior
 
-The Sage program builds an elliptic curve over `F2 = GF(PRIME**2)` and extends it to `F4`.
+The Sage program creates a supersingular walk over an elliptic curve in `GF(PRIME**2)` and extends it to `GF(PRIME**4)`.
 
-For each submitted binary preimage, the server:
+For each submitted integer, it converts the integer to a fixed-length binary preimage and applies 2-isogenies. The server requires:
 
-1. Creates a 2-isogeny walk.
-2. Rejects walks that repeat the previous `j` invariant.
-3. Produces a final `j` invariant.
-4. Requires both supplied preimages to produce the same final invariant.
-5. Requires the symmetric difference or intersection of the walk sets to satisfy the 67-element constraint.
+```python
+assert len(set(hs)) == 1
+assert len(w0 & w1) == 67
+assert len(w0) >= bit_lens[0] - msg_cnt
+assert len(w1) >= bit_lens[1] - msg_cnt
+```
 
-The 67-value hint appears to be derived from the challenge description rather than an arbitrary suffix.
+## Cryptographic task
+
+The solver must find two distinct binary strings whose walks:
+
+1. converge to the same `j` invariant;
+2. share exactly 67 `j` invariants;
+3. satisfy the minimum walk-size constraints.
+
+The local source does not include the live server transcript or a valid pair, so no concrete key is claimed here.

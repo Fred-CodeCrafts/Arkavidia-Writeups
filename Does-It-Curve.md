@@ -1,18 +1,25 @@
 # Does It Curve
 
-## Protocol
+## Encryption construction
 
-The challenge implements an Elliptic-Curve Diffie-Hellman-style stream cipher:
+The local implementation uses an EC scalar-multiplication routine and derives a stream cipher key from the x-coordinate of the shared point.
 
-- `C1 = [k]G`
-- shared secret = `[k]Q`
-- shared x-coordinate becomes the secret used in the stream derivation
-- SHA-256 generates the keystream
+Encryption:
 
-## Solver direction
+```python
+C1 = scalar_multiplication(k, G)
+kQ = scalar_multiplication(k, public_key)
+shared_x = kQ[0]
+```
 
-The server public key and ciphertext information must be inspected together with the curve parameters. The private scalar or a related key-recovery weakness is the target. Once a shared x-coordinate is recovered, the keystream is generated as:
+The keystream is:
 
 ```python
 sha256(shared_x_16_bytes + counter_4_bytes)
 ```
+
+The plaintext is XORed with this stream.
+
+## Solver direction
+
+Recovering the private scalar or the ephemeral scalar permits construction of the shared x-coordinate. Once the x-coordinate is known, the keystream is deterministic and the ciphertext is recoverable.

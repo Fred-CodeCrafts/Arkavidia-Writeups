@@ -1,14 +1,23 @@
 # Arkavidia 10 Write-ups
 
-Local write-up and solution notes created from the Arkavidia 10 challenge artifacts available in this workspace.
+These are source-based write-ups prepared from the challenge files and solver artifacts in the local Arkavidia workspace.
 
-These notes are source-based: they explain the mechanisms visible in the provided applications and files. They do not copy challenge-platform source repositories or generated CTFd assets.
+## Write-ups
 
-## Index
+| Challenge | Category | Verified technique |
+|---|---|---|
+| [Hallucinate](./Hallucinate.md) | Web | LLM prompt-driven SQL injection |
+| [Neural Cipher](./Neural-Cipher.md) | Reverse/Python | PYC obfuscation, Base64, zlib, modular matrix inversion |
+| [All Yours](./All-Yours.md) | Pwn | Signed heap-array out-of-bounds write |
+| [Perpusnas](./Perpusnas.md) | Pwn | Heap overflow and use-after-free |
+| [Natnetnote](./Natnetnote.md) | Web | JWT, user tokens, bot/report chain |
+| [Crappy Polls](./Crappy-Polls.md) | Web | Django login parameter abuse and protected-key API |
+| [Karbit Dilarang Masuk](./Karbit-Dilarang-Masuk.md) | Crypto/Misc | Character-code sum/product and primality |
+| [Walk in a Park](./Walk-in-a-Park.md) | Crypto | Isogeny-based hash walk |
+| [Does It Curve](./Does-It-Curve.md) | Crypto | Elliptic-curve ephemeral and stream derivation |
+| [Delusion](./Delusion.md) | Crypto | Partial RSA private-key recovery |
+| [Maumau DX](./Maumau-DX.md) | Pwn/Reversing | Binary state, command parsing, format/accuracy logic |
 
-- [Hallucinate](./Hallucinate.md) - Prompt injection and SQL injection through an LLM-proxied web search
-- [Delusion](./Delusion.md) - Partial RSA key-generation and modular inverse analysis
-- [Karbit Dilarang Masuk](./Karbit-Dilarang-Masuk.md) - Password constraints and ASCII arithmetic
-- [Walk in a Park](./Walk-in-a-Park.md) - Supersingular elliptic isogeny hash walk
-- [Does It Curve](./Does-It-Curve.md) - ECC encryption and shared-secret analysis
+## Scope
 
+Only techniques supported by the local source or extracted artifacts are included. Challenge flags are stated only when the local data contains a recoverable flag.
