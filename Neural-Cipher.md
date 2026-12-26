@@ -65,3 +65,13 @@ print(bytes(plaintext.tolist()).decode("ascii"))
 ```
 
 Because the matrix is generated with the fixed random seed, the supplied weight matrix and output can be processed directly without re-implementing NumPy's random state.
+
+The repository includes the complete solver script:
+
+- [`solve_neural_cipher.py`](./scripts/solve_neural_cipher.py)
+
+Running the solver against the supplied `weights` and `output` files recovers:
+
+```text
+ARKAV{m4tr1x_m0dul0_m4yhem_1nv3rt1bl3_n3ur4l_c1ph3r}
+```
